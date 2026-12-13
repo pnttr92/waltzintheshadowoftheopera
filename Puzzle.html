@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi"> 
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Waltz in the shadow of the Opera</title>
+ <link rel="icon" type="image" href="Symbol-3.png">
+ <link rel="stylesheet" href="style.css">
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet" />
+</head>
+<body>
+    <header class="Giới-thiệu-header">
+        <a class="HomeButton" id="HomeButton" href="index.html" title="Về trang chủ">
+            <img class="Logo-Home" src="Logo.png" alt="Logo Opera's Waltz">
+            <span class="Text-Home Color-Text" id="Text-Home">OPERA'S WALTZ</span>
+        </a>
+        <p class="Id-Event Color-Text">PANTTORE CAFE EVENT 2027</p>
+    </header>
+    <main class="Puzzle">
+        <p>New Year Minigame</p>
+        <h1 class="Color-Text">Sắp xếp mảnh câu chuyện</h1>
+        <p>Hãy cùng chơi một trò chơi nhỏ trong thời gian nghỉ giải lao giữa các hồi kịch, và cũng là để chúc mừng cho một năm mới đã đến. Mong rằng tình yêu của bạn dành cho Panttore trong năm tới đây vẫn có thể tiếp tục tỏa sáng.</p>
+    </main>
+    <footer class="LandingFooter">
+        <p class="Id-Event Color-Text">An Opera play with a Libretto by ۹۲٪</p>
+    </footer>
+    <div class="music-box">
+        <audio id="Music" autoplay loop preload="none">
+            <source src="WaltzoftheFlowers.mp3" type="audio/mpeg">
+        </audio>
+        <button type="button" id="music-toggle" aria-pressed="false">
+         <img class="musiclogo" src="Logo.png">
+         <span class="music-label">Music on</span>
+        </button>
+        <script>
+            const music = document.querySelector("#Music");
+            const button = document.querySelector("#music-toggle");
+            const label = document.querySelector(".music-label");
+            button.addEventListener("click", async () => {
+            if (music.paused) {
+                try {
+                await music.play();
+                label.textContent = "Music on";
+                button.setAttribute("aria-pressed", "true");
+                } catch (error) {
+                console.error("Không phát được nhạc:", error);
+                }
+            } else {
+                music.pause();
+                label.textContent = "Music off";
+                button.setAttribute("aria-pressed", "false");
+            }
+            });
+        </script>
+    </div>
+    <script src="Puzzle-Script.js"></script>
+</body>
+</html>

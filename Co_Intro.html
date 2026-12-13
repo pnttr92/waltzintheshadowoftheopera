@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi"> 
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Waltz in the shadow of the Opera</title>
+ <link rel="icon" type="image" href="Symbol-3.png">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <header class="Giới-thiệu-header">
+            <a class="HomeButton" id="HomeButton" href="index.html" title="Về trang chủ">
+                <img class="Logo-Home" src="Logo.png" alt="Logo Opera's Waltz">
+                <span class="Text-Home Color-Text" id="Text-Home">OPERA'S WALTZ</span>
+            </a>
+            <p class="Id-Event Color-Text">PANTTORE CAFE EVENT 2027</p>
+         </header>
+         <section class="Donation">
+            <div class="Tiêu-đề-Donation Color-Text">
+                <p>A project for Panttore in 2027</p>
+                <h1>Call for Donation</h1>
+                <P>Hãy cùng đóng góp cho vở kịch đêm nay!</P>
+            </div>
+            <h1 class="Thôngtindonate">Thông tin donate</h1>
+            <div class="Infor-Donation">
+                <div class="Pic-Infor">
+                    <img src="Key Visual.png">
+                </div>
+                <div class="Pic-Infor">
+                    <img src="Key Visual.png">
+                </div>
+            </div>
+        </section>
+        <section class="Tiếnđộ-Thờigian-Thamgia">
+            <div class="Tiến-độ-Donation">
+                <h1 class="Color-Text">Tiến độ donate</h1>
+                <p>Mục tiêu: 9.200.000 VNĐ</p>
+                <div class="Progress-Track"
+                    id="donation-progress"
+                    role="progressbar"
+                    aria-label="Tiến độ donate"
+                    aria-valuemin="0"
+                    aria-valuemax="10000000"
+                    aria-valuenow="0">
+                    <div class="Progress-Fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="Progress-Meta">
+                    <span id="donation-current-text">0 VNĐ</span>
+                    <span id="donation-percent-text">0%</span>
+                </div>
+                <p id="donation-status" role="status"></p>
+                <script>
+                    const fill = document.querySelector("#progress-fill");
+                    const currentText = document.querySelector("#donation-current-text");
+                    const percentText = document.querySelector("#donation-percent-text");
+                    const progress = document.querySelector("#donation-progress");
+                    const status = document.querySelector("#donation-status");
+
+                    async function updateDonationProgress() {
+                        try {
+                            const response = await fetch("./donation.json", { cache: "no-store" });
+
+                            if (!response.ok) {
+                                throw new Error(`Không tải được donation.json (HTTP ${response.status})`);
+                            }
+
+                            const data = await response.json();
+                            const current = Number(data.current);
+                            const goal = Number(data.goal);
+
+                            if (
+                                !Number.isFinite(current) || current < 0 ||
+                                !Number.isFinite(goal) || goal <= 0
+                            ) {
+                                throw new Error("Giá trị current hoặc goal trong donation.json không hợp lệ.");
+                            }
+
+                            const percent = Math.min((current / goal) * 100, 100);
+
+                            fill.style.width = `${percent}%`;
+                            currentText.textContent =
+                                `${new Intl.NumberFormat("vi-VN").format(current)} VNĐ`;
+                            percentText.textContent = `${Math.round(percent)}%`;
+                            progress.setAttribute("aria-valuemax", String(goal));
+                            progress.setAttribute("aria-valuenow", String(Math.min(current, goal)));
+                            status.textContent = "";
+                        } catch (error) {
+                            console.error("Lỗi cập nhật tiến độ donate:", error);
+                            status.textContent = "Không tải được tiến độ donate.";
+                        }
+                        }
+
+                        updateDonationProgress();
+                        setInterval(updateDonationProgress, 60_000);
+                </script>
+                <em>Lần cuối cập nhật: 13/12/2026</em>
+            </div>
+            <div class="Thời-gian-nhận-Donation">
+                <h1 class="Color-Text">Thời gian nhận donate</h1>
+                <p id="thờigiandonation">13/12/2026 - 31/01/2027</p>
+                <div class="timebox">
+                    <div class="time">
+                        <h2 id="days">00</h2>
+                        <p class="Color-Text">Ngày</p>
+                    </div>
+                    <div class="time">
+                        <h2 id="hours">00</h2>
+                        <p class="Color-Text">Giờ</p>
+                    </div>
+                    <div class="time">
+                        <h2 id="minutes">00</h2>
+                        <p class="Color-Text">Phút</p>
+                    </div>
+                    <div class="time">
+                        <h2 id="seconds">00</h2>
+                        <p class="Color-Text">Giây</p>
+                    </div>
+                    <script>
+                        var countDownDate = new Date("January 31, 2027 00:00:00").getTime();
+                        var x = setInterval(function(){
+                            var now = new Date().getTime();
+                            var distance = countDownDate - now;
+                            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                            document.getElementById("days").innerHTML = days;
+                            document.getElementById("hours").innerHTML = hours;
+                            document.getElementById("minutes").innerHTML = minutes;
+                            document.getElementById("seconds").innerHTML = seconds;
+                        },1000);
+                    </script>
+                </div>
+            </div>
+            <div class="LINK-DONATION">
+                <a href="https://forms.gle/2drQQMWRRKuCQrW28" target="_blank" rel="noopener noreferrer">
+                    <p>DONATE TẠI ĐÂY</p>
+                </a>
+            </div>
+         </section>
+    </main>
+    <footer class="LandingFooter">
+        <p class="Id-Event Color-Text">An Opera play with a Libretto by ۹۲٪</p>
+    </footer>
+    <div class="music-box">
+        <audio id="Music" autoplay loop preload="none">
+            <source src="WaltzoftheFlowers.mp3" type="audio/mpeg">
+        </audio>
+        <button type="button" id="music-toggle" aria-pressed="false">
+         <img class="musiclogo" src="Logo.png">
+         <span class="music-label">Music on</span>
+        </button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
