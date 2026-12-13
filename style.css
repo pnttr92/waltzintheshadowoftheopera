@@ -707,16 +707,18 @@ p {
   max-width: 1000px; 
   height: auto;
   margin: 0;
-  padding: 10px;
+  gap: clamp(12px, 3vw, 24px);
+  object-fit: contain;
 }
 
 .Pic-Infor img {
   display: block;
-  width: 300px;
-  max-width: 1000px;
+  width: clamp(220px, 45vw, 600px);
+  max-width: 90vw;
   height: auto;
   border-radius: 20px;
   object-fit: contain;
+  padding: 10px;
 }
 
 .Tiếnđộ-Thờigian-Thamgia {
@@ -974,7 +976,7 @@ p {
   margin: 0 auto;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   margin-top: 25px;
   box-sizing: border-box;
@@ -1006,8 +1008,9 @@ p {
 
 .InforCom .Pic {
   display: block;
+  height: clamp(220px, 45vw, 600px);
+  max-height: 8vw;
   width: auto;
-  height: 110px;
   object-fit: contain;
   filter: drop-shadow(0 4px 5px #4c0606);
   border-radius: 50%;
@@ -1034,6 +1037,8 @@ p {
 
 #BB {
   font-size: 28px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .Role {
@@ -1181,8 +1186,9 @@ html {
 }
 
 .Hạng-mục img {
-  width: 460px;
+  width: clamp(220px, 45vw, 600px);
   height: auto;
+  object-fit: contain;
 }
 
 .Hạng-mục h2 {
