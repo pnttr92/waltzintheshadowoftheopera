@@ -712,10 +712,11 @@ p {
 
 .Pic-Infor img {
   display: block;
-  width: 400px;
+  width: 300px;
   max-width: 1000px;
   height: auto;
   border-radius: 20px;
+  object-fit: contain;
 }
 
 .Tiếnđộ-Thờigian-Thamgia {
@@ -1007,7 +1008,7 @@ p {
   display: block;
   width: auto;
   height: 110px;
-  object-fit: cover;
+  object-fit: contain;
   filter: drop-shadow(0 4px 5px #4c0606);
   border-radius: 50%;
 }
