@@ -222,6 +222,7 @@ p {
   transform: none;
   font-size: 30px;
   color: #fff7d7;
+  box-sizing: border-box;
 }
 
 .Introduction p {
@@ -229,6 +230,7 @@ p {
     text-shadow:
     0 0 15px #fef2f2cc;
     margin-bottom: -22px;
+    margin-top: -55px;
 }
 
 .Logo-Intro {
@@ -911,6 +913,7 @@ p {
   width: 90%;
   gap: 20px;
   margin-top: 5px;
+  overflow-wrap: break-word;
 }
 .Điều-hướng a {
   border: 1px solid #db8585;
