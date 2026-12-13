@@ -707,12 +707,12 @@ p {
   max-width: 1000px; 
   height: auto;
   margin: 0;
-  padding: 15px;
+  padding: 10px;
 }
 
 .Pic-Infor img {
   display: block;
-  width: 300px;
+  width: 400px;
   max-width: 1000px;
   height: auto;
   border-radius: 20px;
