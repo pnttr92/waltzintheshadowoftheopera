@@ -739,6 +739,77 @@ p {
   margin: 0 auto;
 }
 
+.Top-Donators {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.Top-Donators h1 {
+  font-family: "UTM";
+  font-size: 70px;
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.Top-Donators h1:hover {
+  transform: scale(1.2);
+  filter:drop-shadow(0 0px 5px #ffebeb99);
+}
+
+.Top-Donators p {
+  font-family: "Aptima";
+  color: #fff;
+  margin: 10px;
+  line-height: 1.2;
+}
+
+#List {
+  font-size: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px 20px;
+  text-align: center;
+}
+
+.List-Donators h2 {
+  font-family: "UTM";
+  font-size: 60px;
+  margin: 2px;
+}
+
+.Top {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  border: 1px solid #3e0506;
+  border-radius: 20px;
+  background: rgba(88, 20, 20, 0.466);
+  padding: 10px;
+}
+
+.NameTop {
+  font-family: "Aptima";
+  color: #fff;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.Money {
+  font-family: "Aptima";
+  color: #fff;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
 .Tiến-độ-Donation {
   display: flex;
   flex-direction: column;
