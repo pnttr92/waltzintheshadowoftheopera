@@ -777,6 +777,15 @@ p {
   text-align: center;
 }
 
+.List-Donators {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
 .List-Donators h2 {
   font-family: "UTM";
   font-size: 60px;
@@ -788,12 +797,12 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: 30px;
-  margin-bottom: 20px;
+  margin-top: 10px;
+  margin-bottom: 10px;
   border: 1px solid #3e0506;
   border-radius: 20px;
   background: rgba(88, 20, 20, 0.466);
-  padding: 10px;
+  padding: 5px;
 }
 
 .NameTop {
@@ -1292,7 +1301,7 @@ html {
   font-family: "Aptima";
   line-height: 1.3;
   margin: 5px;
-  font-size: 22px;
+  font-size: 20px;
   color: #fff;
   max-width: 780px;
   width: 100%;
@@ -1397,4 +1406,34 @@ html {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+}
+
+#board {
+  width: 360px;
+  height: 360px;
+  background-color: #3e0506;
+  border: 10px solid #fffaed;
+  margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#board img {
+  width: 118px;
+  height: 118px;
+  border: 1px solid #fffaed;
+}
+
+#win-message {
+  font-family: "UTM";
+    background-image: linear-gradient(90deg, #f6ba21, #ffff8b, #fffc82, #fff68a, #e1ab18);
+    -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 30px;
+  width: 400px;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 40px;
 }
