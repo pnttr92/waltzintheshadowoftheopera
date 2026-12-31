@@ -998,7 +998,7 @@ p {
   max-width: 1000px;
   gap: 20px;
   margin-top: 5px;
-  overflow-wrap: normal;
+  flex-wrap: wrap;
 }
 .Điều-hướng a {
   border: 1px solid #db8585;
@@ -1310,6 +1310,7 @@ html {
   white-space: normal;
   overflow-wrap: break-word;
   margin-inline: auto;
+  margin-bottom: 30px;
 }
 
 .Puzzle h1 {
@@ -1416,12 +1417,16 @@ html {
   margin: 20px;
   display: flex;
   flex-wrap: wrap;
+  touch-action: none;
 }
 
 #board img {
   width: 118px;
   height: 118px;
   border: 1px solid #fffaed;
+   -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #win-message {

@@ -27,6 +27,12 @@ window.onload = function() {
             tile.addEventListener("drop", dragDrop);
             tile.addEventListener("dragend", dragEnd);
 
+            tile.addEventListener("click", function () {
+                if (isSolved) return;
+                const emptyTile = getEmptyTile();
+                swapTiles(this, emptyTile);
+                });
+
             document.getElementById("board").append(tile);
         }
     }
@@ -109,4 +115,36 @@ function checkWin() {
   const winMessage = document.getElementById("win-message");
   winMessage.textContent = "Quý khán giả đã hoàn thành Minigame! Hãy chụp màn hình và để lại bình luận ở bài đăng gốc để có cơ hội nhận phần thưởng nhé!";
   winMessage.style.display = "block";
+}
+
+function getEmptyTile() {
+  return [...document.querySelectorAll("#board img")].find((img) =>
+    img.getAttribute("src").split("/").pop() === "9.png"
+  );
+}
+
+function areAdjacent(tileA, tileB) {
+  const [r, c] = tileA.id.split("-").map(Number);
+  const [r2, c2] = tileB.id.split("-").map(Number);
+  return (
+    (r === r2 && Math.abs(c - c2) === 1) ||
+    (c === c2 && Math.abs(r - r2) === 1)
+  );
+}
+
+function swapTiles(tileA, tileB) {
+  if (isSolved || !tileA || !tileB || tileA === tileB) return;
+
+  const fileA = tileA.getAttribute("src").split("/").pop();
+  const fileB = tileB.getAttribute("src").split("/").pop();
+
+  if (fileB !== "9.png" || !areAdjacent(tileA, tileB)) return;
+
+  const tempSrc = tileA.src;
+  tileA.src = tileB.src;
+  tileB.src = tempSrc;
+
+  turns += 1;
+  document.getElementById("turns").innerText = turns;
+  checkWin();
 }
