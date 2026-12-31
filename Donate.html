@@ -35,7 +35,7 @@
         <section class="Tiếnđộ-Thờigian-Thamgia">
             <div class="Tiến-độ-Donation">
                 <h1 class="Color-Text">Tiến độ donate</h1>
-                <p>Mục tiêu: 15.000.000 VNĐ</p>
+                <p>Mục tiêu: 15.920.000 VNĐ</p>
                 <div class="Progress-Track"
                     id="donation-progress"
                     role="progressbar"
@@ -94,7 +94,7 @@
                         updateDonationProgress();
                         setInterval(updateDonationProgress, 60_000);
                 </script>
-                <em>Lần cuối cập nhật: 29/12/2026</em>
+                <em>Lần cuối cập nhật: 31/12/2026</em>
             </div>
             <div class="Top-Donators">
                 <h1 class="Color-Text">Top Tông giọng Opera</h1>
@@ -103,7 +103,7 @@
                     <div class="Top">
                         <h2 class="Color-Text">Soprano</h2>
                         <p class="NameTop">Hà Vũ</p>
-                        <p class="Money">1.929.999 VNĐ</p>
+                        <p class="Money">2.648.592 VNĐ</p>
                     </div>
                     <div class="Top">
                         <h2 class="Color-Text">Mezzo-Soprano</h2>
@@ -112,6 +112,11 @@
                     </div>
                     <div class="Top">
                         <h2 class="Color-Text">Contralto</h2>
+                        <p class="NameTop">Li Bi</p>
+                        <p class="Money">1.006.470 VNĐ</p>
+                    </div>
+                    <div class="Top">
+                        <h2 class="Color-Text">Tenor</h2>
                         <p class="NameTop">Thủ Lĩnh Bầy Chim</p>
                         <p class="Money">1.000.000 VNĐ</p>
                     </div>
@@ -119,11 +124,6 @@
                         <h2 class="Color-Text">Countertenor</h2>
                         <p class="NameTop">9299</p>
                         <p class="Money">929.969 VNĐ</p>
-                    </div>
-                    <div class="Top">
-                        <h2 class="Color-Text">Tenor</h2>
-                        <p class="NameTop">Li Bi</p>
-                        <p class="Money">920.990 VNĐ</p>
                     </div>
                 </div>
             </div>
@@ -152,6 +152,14 @@
                         var x = setInterval(function(){
                             var now = new Date().getTime();
                             var distance = countDownDate - now;
+                            if (distance <= 0) {
+                                clearInterval(x);
+                                document.getElementById("days").innerHTML = "00";
+                                document.getElementById("hours").innerHTML = "00";
+                                document.getElementById("minutes").innerHTML = "00";
+                                document.getElementById("seconds").innerHTML = "00";
+                                return;
+                                }
                             var days = Math.floor(distance / (1000 * 60 * 60 * 24));
                             var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                             var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
